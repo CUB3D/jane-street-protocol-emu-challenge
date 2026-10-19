@@ -673,7 +673,7 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
   wire \$97 ;
   wire \$98 ;
   wire \$99 ;
-  wire [4:0] \$signature__addr ;
+  wire [5:0] \$signature__addr ;
   wire [63:0] \$signature__data ;
   wire [7:0] \$signature__en ;
   reg \bit ;
@@ -1264,7 +1264,7 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
   reg loop_forever = 1'h1;
   reg [7:0] loop_start = 8'h00;
   reg [7:0] pc = 8'hff;
-  reg [4:0] pc_rd_port__addr;
+  reg [5:0] pc_rd_port__addr;
   wire [63:0] pc_rd_port__data;
   wire [7:0] pos;
   wire [7:0] \pos$32 ;
@@ -1294,7 +1294,7 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
   reg \w_data$95  = 1'h0;
   reg w_en;
   reg \w_en$63 ;
-  reg [63:0] mem [31:0];
+  reg [63:0] mem [63:0];
   initial begin
     mem[0] = 64'h0000000000000100;
     mem[1] = 64'h000000000d0133e0;
@@ -1328,6 +1328,38 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
     mem[29] = 64'h0000000000000000;
     mem[30] = 64'h0000000000000000;
     mem[31] = 64'h0000000000000000;
+    mem[32] = 64'h0000000000000000;
+    mem[33] = 64'h0000000000000000;
+    mem[34] = 64'h0000000000000000;
+    mem[35] = 64'h0000000000000000;
+    mem[36] = 64'h0000000000000000;
+    mem[37] = 64'h0000000000000000;
+    mem[38] = 64'h0000000000000000;
+    mem[39] = 64'h0000000000000000;
+    mem[40] = 64'h0000000000000000;
+    mem[41] = 64'h0000000000000000;
+    mem[42] = 64'h0000000000000000;
+    mem[43] = 64'h0000000000000000;
+    mem[44] = 64'h0000000000000000;
+    mem[45] = 64'h0000000000000000;
+    mem[46] = 64'h0000000000000000;
+    mem[47] = 64'h0000000000000000;
+    mem[48] = 64'h0000000000000000;
+    mem[49] = 64'h0000000000000000;
+    mem[50] = 64'h0000000000000000;
+    mem[51] = 64'h0000000000000000;
+    mem[52] = 64'h0000000000000000;
+    mem[53] = 64'h0000000000000000;
+    mem[54] = 64'h0000000000000000;
+    mem[55] = 64'h0000000000000000;
+    mem[56] = 64'h0000000000000000;
+    mem[57] = 64'h0000000000000000;
+    mem[58] = 64'h0000000000000000;
+    mem[59] = 64'h0000000000000000;
+    mem[60] = 64'h0000000000000000;
+    mem[61] = 64'h0000000000000000;
+    mem[62] = 64'h0000000000000000;
+    mem[63] = 64'h0000000000000000;
   end
   always @(posedge clk) begin
     if (\$signature__en [0])
@@ -2440,7 +2472,7 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
   end
   always @* begin
     if (\$auto$verilog_backend.cc:2454:dump_module$1 ) begin end
-    pc_rd_port__addr = 5'h00;
+    pc_rd_port__addr = 6'h00;
     (* full_case = 32'd1 *)
     if (reset_request) begin
     end else begin
@@ -2451,10 +2483,10 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
           (* full_case = 32'd1 *)
           if (\$4 ) begin
             if (loop_forever) begin
-              pc_rd_port__addr = loop_start[4:0];
+              pc_rd_port__addr = loop_start[5:0];
             end
           end else begin
-            pc_rd_port__addr = \$5 [4:0];
+            pc_rd_port__addr = \$5 [5:0];
           end
           if (\$6 ) begin
           end else if (\$7 ) begin
@@ -2462,10 +2494,10 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
           end else if (\$9 ) begin
           end else if (\$10 ) begin
           end else if (\$11 ) begin
-            pc_rd_port__addr = decoded[10:6];
+            pc_rd_port__addr = decoded[11:6];
           end else if (\$12 ) begin
             if (\$38 ) begin
-              pc_rd_port__addr = decoded[10:6];
+              pc_rd_port__addr = decoded[11:6];
             end
           end
           if (\$44 ) begin
@@ -2474,10 +2506,10 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
           end else if (\$47 ) begin
           end else if (\$48 ) begin
           end else if (\$49 ) begin
-            pc_rd_port__addr = decoded[35:31];
+            pc_rd_port__addr = decoded[36:31];
           end else if (\$50 ) begin
             if (\$76 ) begin
-              pc_rd_port__addr = decoded[35:31];
+              pc_rd_port__addr = decoded[36:31];
             end
           end
           if (\$82 ) begin
@@ -2486,10 +2518,10 @@ module top(gpio1_in, gpio2_in, gpio3_in, gpio4_in, gpio5_in, gpio6_in, gpio7_in,
           end else if (\$85 ) begin
           end else if (\$86 ) begin
           end else if (\$87 ) begin
-            pc_rd_port__addr = decoded[60:56];
+            pc_rd_port__addr = decoded[61:56];
           end else if (\$88 ) begin
             if (\$114 ) begin
-              pc_rd_port__addr = decoded[60:56];
+              pc_rd_port__addr = decoded[61:56];
             end
           end
         end
@@ -10004,9 +10036,9 @@ module \top.U$2 (rst, r_rdy, r_data, \r_rdy$15 , \r_data$16 , \r_en$17 , reset_r
   wire \r_en$17 ;
   output reset_request;
   reg reset_request = 1'h0;
-  (* init = 5'h00 *)
-  output [4:0] \port$1747$0 ;
-  wire [4:0] \port$1747$0 ;
+  (* init = 6'h00 *)
+  output [5:0] \port$1747$0 ;
+  wire [5:0] \port$1747$0 ;
   output r_en;
   reg r_en;
   output [7:0] \port$1751$0 ;
@@ -10027,7 +10059,7 @@ module \top.U$2 (rst, r_rdy, r_data, \r_rdy$15 , \r_data$16 , \r_en$17 , reset_r
   reg [7:0] \$18 ;
   reg [2:0] \$19 ;
   wire \$2 ;
-  reg [4:0] \$20 ;
+  reg [5:0] \$20 ;
   reg [7:0] \$21 ;
   wire \$3 ;
   wire \$4 ;
@@ -10036,7 +10068,7 @@ module \top.U$2 (rst, r_rdy, r_data, \r_rdy$15 , \r_data$16 , \r_en$17 , reset_r
   wire [8:0] \$7 ;
   wire [7:0] \$8 ;
   wire [6:0] \$9 ;
-  reg [4:0] \$signature__addr  = 5'h00;
+  reg [5:0] \$signature__addr  = 6'h00;
   reg [63:0] \$signature__data ;
   reg [7:0] \$signature__en ;
   reg [7:0] cmd = 8'h00;
@@ -10194,11 +10226,11 @@ module \top.U$2 (rst, r_rdy, r_data, \r_rdy$15 , \r_data$16 , \r_en$17 , reset_r
           /* empty */;
       2'h2:
           if (r_rdy) begin
-            \$20  = cur_instruction[4:0];
+            \$20  = cur_instruction[5:0];
           end
     endcase
     if (rst) begin
-      \$20  = 5'h00;
+      \$20  = 6'h00;
     end
   end
   always @* begin
